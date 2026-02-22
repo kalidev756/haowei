@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr" style="background:#050301">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAOWEI — 好味</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<canvas id="inkCanvas"></canvas>
+
+
+<div id="intro">
+
+  <video id="introVideo" autoplay muted loop playsinline>
+    <source src="https://www.pexels.com/fr-fr/download/video/34958626/" type="video/mp4">
+
+  </video>
+
+  <div id="intro-overlay"></div>
+
+  <canvas id="introCanvas"></canvas>
+  <div class="intro-vignette"></div>
+  <div class="doors-wrap">
+    <div class="door-l">
+      <div class="door-face">
+        <div class="door-frame f1"></div><div class="door-frame f2"></div>
+        <div class="door-corner tl"></div><div class="door-corner tr"></div>
+        <div class="door-corner bl"></div><div class="door-corner br"></div>
+        <div class="door-panel-top"></div>
+        <div class="door-panel-bot"><span class="door-char">福</span></div>
+        <div class="door-orn top">無</div><div class="door-orn bot">限</div>
+        <div class="door-handle-wrap"><div class="door-handle"></div></div>
+      </div>
+    </div>
+    <div class="door-r">
+      <div class="door-face">
+        <div class="door-frame f1"></div><div class="door-frame f2"></div>
+        <div class="door-corner tl"></div><div class="door-corner tr"></div>
+        <div class="door-corner bl"></div><div class="door-corner br"></div>
+        <div class="door-panel-top"></div>
+        <div class="door-panel-bot"><span class="door-char">禄</span></div>
+        <div class="door-orn top">好</div><div class="door-orn bot">味</div>
+        <div class="door-handle-wrap"><div class="door-handle"></div></div>
+      </div>
+    </div>
+    <div class="door-seam" id="doorSeam"></div>
+  </div>
+  <div class="intro-ui">
+    <div class="intro-title">HAOWEI</div>
+    <div class="intro-zh">好味 · 民以食为天</div>
+    <div class="intro-sub">Le peuple fait de la nourriture son ciel</div>
+    <div class="intro-divider"><div class="intro-divider-line"></div><div class="intro-divider-dot"></div><div class="intro-divider-line"></div></div>
+    <button class="intro-btn" onclick="enterSite()"><span>Entrer &nbsp;·&nbsp; 进入</span></button>
+  </div>
+  <div class="intro-flash" id="introFlash"></div>
+</div>
+
+
+<div id="boat-panel">
+  <div id="boat-scene">
+      <div class="bp-layer" id="bp0" style="z-index:1">
+        <svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bpaper" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#f5efe2"/><stop offset="100%" stop-color="#e8e0d0"/></radialGradient>
+            <filter id="bblur1"><feGaussianBlur stdDeviation="1.5"/></filter>
+            <filter id="bblur2"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="bblur4"><feGaussianBlur stdDeviation="6"/></filter>
+            <filter id="bblur8"><feGaussianBlur stdDeviation="12"/></filter>
+          </defs>
+          <rect width="760" height="500" fill="url(#bpaper)"/>
+          <ellipse cx="700" cy="30" rx="45" ry="30" fill="#1a1008" opacity="0.04" filter="url(#bblur4)"/>
+          <ellipse cx="380" cy="180" rx="320" ry="160" fill="#c8bfa8" opacity="0.18" filter="url(#bblur8)"/>
+          <circle cx="580" cy="95" r="38" fill="#e8d8c0" opacity="0.6" filter="url(#bblur2)"/>
+          <circle cx="580" cy="95" r="30" fill="#dcc9a8" opacity="0.4" filter="url(#bblur1)"/>
+        </svg>
+      </div>
+      <div class="bp-layer" id="bp1" style="z-index:2">
+        <svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="bmtnfar"><feGaussianBlur stdDeviation="8"/></filter></defs>
+          <path d="M-20,320 Q60,200 150,240 Q240,200 310,260 Q380,200 460,230 Q540,190 620,240 Q700,200 780,250 L780,500 L-20,500 Z" fill="#8a7a6a" opacity="0.12" filter="url(#bmtnfar)"/>
+          <path d="M50,340 Q120,230 200,270 Q280,230 360,260 Q440,220 520,255 Q600,225 680,260 L780,500 L-20,500 Z" fill="#7a6a5a" opacity="0.09" filter="url(#bmtnfar)"/>
+        </svg>
+      </div>
+      <div class="bp-layer" id="bp2" style="z-index:3">
+        <svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="bmtnmid"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="4" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="2.5"/></filter>
+            <linearGradient id="bmtngrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a2018" stop-opacity="0.55"/><stop offset="100%" stop-color="#4a3820" stop-opacity="0.3"/></linearGradient>
+          </defs>
+          <path d="M-40,500 L-20,360 Q10,290 50,320 Q80,280 120,310 Q160,250 200,290 Q220,260 250,300 L260,500 Z" fill="url(#bmtngrad)" filter="url(#bmtnmid)"/>
+          <path d="M500,500 L530,340 Q560,270 600,310 Q640,250 680,290 Q720,260 760,300 L780,500 Z" fill="url(#bmtngrad)" filter="url(#bmtnmid)"/>
+          <g opacity="0.35" filter="url(#bmtnmid)">
+            <path d="M80,320 L82,340 L78,340 Z M80,314 L83,325 L77,325 Z M80,308 L83,318 L77,318 Z" fill="#1a1008"/>
+            <path d="M100,315 L102,335 L98,335 Z M100,309 L103,320 L97,320 Z" fill="#1a1008"/>
+          </g>
+          <ellipse class="bp-mist1" cx="200" cy="340" rx="180" ry="30" fill="#f0ebe0" opacity="0.5" filter="url(#bblur4)"/>
+          <ellipse class="bp-mist2" cx="600" cy="330" rx="160" ry="25" fill="#ede8dc" opacity="0.45" filter="url(#bblur4)"/>
+        </svg>
+      </div>
+      <div class="bp-layer" id="bp3" style="z-index:4">
+        <svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <ellipse class="bp-mist3" cx="380" cy="380" rx="420" ry="35" fill="#f0ebe0" opacity="0.55" filter="url(#bblur8)"/>
+          <ellipse class="bp-mist1" cx="300" cy="355" rx="300" ry="20" fill="#ede5d5" opacity="0.4" filter="url(#bblur8)"/>
+          <ellipse class="bp-mist2" cx="500" cy="368" rx="250" ry="18" fill="#e8e0d0" opacity="0.35" filter="url(#bblur4)"/>
+          <g id="bp-birds" opacity="0.5">
+            <path d="M120,120 Q125,115 130,120 Q125,117 120,120" fill="none" stroke="#1a1008" stroke-width="1.2"/>
+            <path d="M140,112 Q146,107 152,112 Q146,109 140,112" fill="none" stroke="#1a1008" stroke-width="1.2"/>
+            <path d="M158,118 Q163,113 168,118 Q163,115 158,118" fill="none" stroke="#1a1008" stroke-width="1.1"/>
+            <path d="M130,130 Q136,126 142,130 Q136,127 130,130" fill="none" stroke="#1a1008" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
+      <div class="bp-layer" id="bp4" style="z-index:5">
+        <svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="bwaterink"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.08" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+            <linearGradient id="bwatergrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a9aaa" stop-opacity="0.25"/><stop offset="100%" stop-color="#6a8090" stop-opacity="0.4"/></linearGradient>
+          </defs>
+          <rect x="-40" y="400" width="840" height="120" fill="url(#bwatergrad)" filter="url(#bwaterink)"/>
+          <g stroke="#2a3540" stroke-linecap="round" fill="none" opacity="0.18" filter="url(#bwaterink)">
+            <path d="M-20,415 Q80,411 180,415 Q280,419 380,415 Q480,411 580,415 Q680,419 780,415" stroke-width="0.8"/>
+            <path d="M-20,428 Q100,423 200,428 Q300,433 400,428 Q500,423 600,428 Q700,433 780,428" stroke-width="0.6"/>
+            <path d="M-20,440 Q90,436 190,440 Q290,444 390,440 Q490,436 590,440 Q690,444 780,440" stroke-width="0.5"/>
+            <path d="M-20,455 Q110,451 210,455 Q310,459 410,455 Q510,451 610,455 Q710,459 780,455" stroke-width="0.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="bp-layer" id="bp5" style="z-index:6">
+        <svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="breedink"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+          <g fill="#1a1008" opacity="0.7" filter="url(#breedink)">
+            <rect x="22" y="370" width="2.5" height="130" rx="1.2" transform="rotate(-4,22,500)"/>
+            <rect x="35" y="360" width="2" height="140" rx="1" transform="rotate(-2,35,500)"/>
+            <rect x="48" y="375" width="2.5" height="125" rx="1.2" transform="rotate(-6,48,500)"/>
+            <rect x="14" y="385" width="1.8" height="115" rx="0.9" transform="rotate(-8,14,500)"/>
+            <rect x="60" y="390" width="2" height="110" rx="1" transform="rotate(2,60,500)"/>
+            <ellipse cx="21" cy="370" rx="4" ry="9" transform="rotate(-4,21,370)"/>
+            <ellipse cx="35" cy="360" rx="3.5" ry="8" transform="rotate(-2,35,360)"/>
+            <ellipse cx="47" cy="375" rx="4" ry="8.5" transform="rotate(-6,47,375)"/>
+            <path d="M22,420 Q38,405 45,415" stroke="#1a1008" stroke-width="1.5" fill="none" opacity="0.8"/>
+            <path d="M35,410 Q20,395 15,405" stroke="#1a1008" stroke-width="1.2" fill="none" opacity="0.6"/>
+          </g>
+          <g fill="#1a1008" opacity="0.65" filter="url(#breedink)">
+            <rect x="700" y="365" width="2.5" height="135" rx="1.2" transform="rotate(5,700,500)"/>
+            <rect x="712" y="375" width="2" height="125" rx="1" transform="rotate(3,712,500)"/>
+            <rect x="722" y="370" width="2.5" height="130" rx="1.2" transform="rotate(7,722,500)"/>
+            <rect x="735" y="380" width="2" height="120" rx="1" transform="rotate(2,735,500)"/>
+            <ellipse cx="700" cy="365" rx="4" ry="9" transform="rotate(5,700,365)"/>
+            <ellipse cx="712" cy="375" rx="3.5" ry="8" transform="rotate(3,712,375)"/>
+            <ellipse cx="722" cy="370" rx="4" ry="8.5" transform="rotate(7,722,370)"/>
+            <path d="M700,420 Q685,405 678,415" stroke="#1a1008" stroke-width="1.5" fill="none" opacity="0.8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="bp-layer" id="bp6" style="z-index:7">
+        <svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="bboatink"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.06" numOctaves="3" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+            <filter id="bsoftink"><feTurbulence type="fractalNoise" baseFrequency="0.06 0.08" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+          </defs>
+          <g id="bp-boat-group">
+            <ellipse cx="312" cy="499" rx="75" ry="12" fill="#1a1008" opacity="0.12" filter="url(#bblur4)"/>
+            <path d="M242,468 Q255,480 312,485 Q369,480 382,468 Q375,455 312,458 Q249,455 242,468 Z" fill="#1a1008" opacity="0.9" filter="url(#bboatink)"/>
+            <path d="M248,462 Q260,456 312,454 Q364,456 376,462" stroke="#0d0d0d" stroke-width="3.5" fill="none" stroke-linecap="round" filter="url(#bboatink)"/>
+            <path d="M248,468 Q260,484 312,488 Q364,484 376,468" stroke="#0d0d0d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7" filter="url(#bboatink)"/>
+            <path d="M376,462 Q385,464 382,468" stroke="#0d0d0d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M248,462 Q240,464 242,468" stroke="#0d0d0d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M268,462 L272,432 L352,432 L356,462 Z" fill="#1a1008" opacity="0.75" filter="url(#bsoftink)"/>
+            <path d="M266,434 Q285,420 312,418 Q339,420 358,434" stroke="#0d0d0d" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#bboatink)"/>
+            <line x1="270" y1="462" x2="274" y2="432" stroke="#0d0d0d" stroke-width="1.5" opacity="0.5"/>
+            <line x1="354" y1="462" x2="350" y2="432" stroke="#0d0d0d" stroke-width="1.5" opacity="0.5"/>
+            <path d="M311,432 Q312,360 313,290" stroke="#0d0d0d" stroke-width="2.8" fill="none" stroke-linecap="round" filter="url(#bsoftink)"/>
+            <g id="bp-sail" filter="url(#bsoftink)">
+              <path d="M313,295 Q345,310 358,340 Q370,370 362,420 Q340,410 316,415 Q310,380 313,340 Z" fill="#1a1008" opacity="0.82"/>
+              <path d="M318,305 Q340,320 350,350 Q358,378 350,410 Q335,402 322,407 Q317,375 318,340 Z" fill="#3a2818" opacity="0.15"/>
+            </g>
+            <path d="M248,460 Q220,450 185,455 Q160,458 140,452" stroke="#1a1008" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#bsoftink)" opacity="0.8"/>
+            <ellipse cx="137" cy="451" rx="8" ry="3.5" fill="#1a1008" opacity="0.7" transform="rotate(-10,137,451)" filter="url(#bsoftink)"/>
+            <g opacity="0.85" filter="url(#bsoftink)">
+              <path d="M290,458 Q292,440 295,432 Q298,428 295,422 Q292,418 295,415" stroke="#1a1008" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M283,415 Q295,408 307,415 Q300,405 295,402 Q290,405 283,415 Z" fill="#1a1008" opacity="0.9"/>
+              <path d="M295,430 Q310,410 340,395 Q360,383 375,370" stroke="#1a1008" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <path d="M375,370 Q380,385 376,398" stroke="#1a1008" stroke-width="0.7" fill="none" opacity="0.6"/>
+            </g>
+            <ellipse class="bp-rip1" cx="312" cy="488" rx="50" ry="6" fill="none" stroke="#2a3540" stroke-width="0.5"/>
+            <ellipse class="bp-rip2" cx="312" cy="488" rx="50" ry="6" fill="none" stroke="#2a3540" stroke-width="0.5"/>
+            <ellipse class="bp-rip3" cx="312" cy="488" rx="50" ry="6" fill="none" stroke="#2a3540" stroke-width="0.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="bp-layer" id="bp7" style="z-index:8">
+        <svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="bnearink"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.07" numOctaves="3" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+          <path d="M-40,500 L-20,440 Q10,415 40,430 Q70,415 100,445 Q120,430 140,460 Q130,480 100,490 Q60,500 -40,500 Z" fill="#1a1008" opacity="0.88" filter="url(#bnearink)"/>
+          <path d="M-30,60 Q60,80 130,120 Q180,145 200,170" stroke="#1a1008" stroke-width="4.5" fill="none" stroke-linecap="round" filter="url(#bnearink)" opacity="0.9"/>
+          <path d="M80,92 Q95,75 115,70 Q138,62 155,70" stroke="#1a1008" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#bnearink)" opacity="0.85"/>
+          <path d="M130,118 Q145,100 165,95 Q185,90 200,98" stroke="#1a1008" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#bnearink)" opacity="0.8"/>
+          <path d="M115,70 Q120,58 128,55" stroke="#1a1008" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <path d="M155,70 Q163,58 170,55 Q178,50 185,55" stroke="#1a1008" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.65"/>
+          <g opacity="0.55" filter="url(#bnearink)">
+            <circle cx="128" cy="54" r="3.5" fill="#1a1008"/>
+            <circle cx="172" cy="54" r="3" fill="#1a1008"/>
+            <circle cx="185" cy="53" r="2.5" fill="#1a1008"/>
+            <circle cx="124" cy="50" r="1.5" fill="#1a1008" opacity="0.5"/>
+            <circle cx="132" cy="50" r="1.5" fill="#1a1008" opacity="0.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <div id="site">
+    <header class="hdr">
+      <div class="hdr1"><div class="brand"><div class="brand-r">HAOWEI — Mín yǐ shí wéi tiān</div><div class="brand-zh">好味 · 民以食为天</div></div></div>
+      <div class="hdr2">
+        <div class="nav-tab active" onclick="showPanel('menus',this)">✦&nbsp; Nos Menus Sélections</div>
+        <div class="nav-tab" onclick="showPanel('entrees',this)">Entrées</div>
+        <div class="nav-tab" onclick="showPanel('plats',this)">Plats</div>
+        <div class="nav-tab" onclick="showPanel('desserts',this)">Desserts</div>
+        <div class="nav-tab" onclick="showPanel('boissons',this)">Boissons</div>
+      </div>
+    </header>
+    <div id="panels-host">
+      <div class="panel active" id="p-menus">
+        <div class="sec-hdr"><span class="sec-zh">精选套餐</span><span class="sec-title">Nos Menus Sélections</span><div class="sec-rule"></div><span class="sec-sub">Menus complets · composés par notre chef</span></div>
+        <div class="sel-list">
+          <div class="sel-card"><div class="sel-badge">Sélection</div><div class="sel-left"><div><div class="sel-tag">Menu complet · Pour 1 personne</div><div class="sel-name">Le Traditionnel<span class="sel-name-zh">传统套餐</span></div></div><div class="sel-compo"><div class="compo-line"><span class="compo-cat">Entrée</span><span class="compo-item">Sushis vapeur au porc &amp; ciboulette</span></div><div class="compo-line"><span class="compo-cat">Plat</span><span class="compo-item">Canard laqué de Pékin, crêpes maison</span></div><div class="compo-line"><span class="compo-cat">Dessert</span><span class="compo-item">Soupe de sésame noir au gingembre</span></div><div class="compo-line"><span class="compo-cat">Boisson</span><span class="compo-item">Thé au jasmin grand cru</span></div></div><div class="sel-foot"><div class="sel-price">52 €<small>/ pers.</small></div><div class="sel-actions"><div class="qty-ctrl"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><div class="qty-val">1</div><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add" onclick="addCart('Le Traditionnel','Menu Sélection',52,this)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button></div></div></div><div class="sel-vid"><video autoplay muted loop playsinline><source src="https://www.pexels.com/fr-fr/download/video/8901982/" type="video/mp4"></video></div></div>
+          <div class="sel-card"><div class="sel-badge">Sélection</div><div class="sel-left"><div><div class="sel-tag">Menu complet · Pour 1 personne</div><div class="sel-name">L'Exotique<span class="sel-name-zh">异域套餐</span></div></div><div class="sel-compo"><div class="compo-line"><span class="compo-cat">Entrée</span><span class="compo-item">Rouleaux printaniers légumes &amp; shiitakés</span></div><div class="compo-line"><span class="compo-cat">Plat</span><span class="compo-item">Mapo tofu épicé du Sichuan, riz jasmin</span></div><div class="compo-line"><span class="compo-cat">Dessert</span><span class="compo-item">Tang yuan cœur fondant chocolat noir</span></div><div class="compo-line"><span class="compo-cat">Boisson</span><span class="compo-item">Limonade artisanale kumquat &amp; gingembre</span></div></div><div class="sel-foot"><div class="sel-price">48 €<small>/ pers.</small></div><div class="sel-actions"><div class="qty-ctrl"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><div class="qty-val">1</div><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add" onclick="addCart('L\'Exotique','Menu Sélection',48,this)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button></div></div></div><div class="sel-vid"><video autoplay muted loop playsinline><source src="https://www.pexels.com/fr-fr/download/video/8901903/" type="video/mp4"></video></div></div>
+          <div class="sel-card"><div class="sel-badge prestige">Prestige</div><div class="sel-left"><div><div class="sel-tag">Menu prestige · Pour 1 personne</div><div class="sel-name">La Revisite<span class="sel-name-zh">新诠释套餐</span></div></div><div class="sel-compo"><div class="compo-line"><span class="compo-cat">Entrée</span><span class="compo-item">Bao vapeur truffe noire &amp; foie gras</span></div><div class="compo-line"><span class="compo-cat">Plat</span><span class="compo-item">Bœuf Wagyu A5 wok-flambé, sauce xo</span></div><div class="compo-line"><span class="compo-cat">Dessert</span><span class="compo-item">Mochi mangue &amp; yuzu, pétales de rose</span></div><div class="compo-line"><span class="compo-cat">Boisson</span><span class="compo-item">Bubble tea litchi &amp; eau de rose</span></div></div><div class="sel-foot"><div class="sel-price">74 €<small>/ pers.</small></div><div class="sel-actions"><div class="qty-ctrl"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><div class="qty-val">1</div><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add" onclick="addCart('La Revisite','Menu Prestige',74,this)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button></div></div></div><div class="sel-vid"><video autoplay muted loop playsinline><source src="https://www.pexels.com/fr-fr/download/video/5861673/" type="video/mp4"></video></div></div>
+          <div class="sel-card"><div class="sel-badge">Sélection</div><div class="sel-left"><div><div class="sel-tag">Menu complet · Pour 1 personne</div><div class="sel-name">Le Carnivore<span class="sel-name-zh">肉食套餐</span></div></div><div class="sel-compo"><div class="compo-line"><span class="compo-cat">Entrée</span><span class="compo-item">Ailes de poulet laquées au miel</span></div><div class="compo-line"><span class="compo-cat">Plat</span><span class="compo-item">Poitrine de porc confite 6h, badiane</span></div><div class="compo-line"><span class="compo-cat">Dessert</span><span class="compo-item">Gâteau mille crêpes matcha &amp; azuki</span></div><div class="compo-line"><span class="compo-cat">Boisson</span><span class="compo-item">Bière Tsingtao &amp; cacahuètes épicées</span></div></div><div class="sel-foot"><div class="sel-price">56 €<small>/ pers.</small></div><div class="sel-actions"><div class="qty-ctrl"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><div class="qty-val">1</div><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add" onclick="addCart('Le Carnivore','Menu Sélection',56,this)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button></div></div></div><div class="sel-vid"><video autoplay muted loop playsinline><source src="https://www.pexels.com/fr-fr/download/video/8477208/" type="video/mp4"></video></div></div>
+        </div>
+      </div>
+      <div class="panel" id="p-entrees"><div class="sec-hdr"><span class="sec-zh">前菜</span><span class="sec-title">Entrées</span><div class="sec-rule"></div><span class="sec-sub">À la carte · 8 propositions</span></div><div class="items-list" id="list-entrees"></div></div>
+      <div class="panel" id="p-plats"><div class="sec-hdr"><span class="sec-zh">主菜</span><span class="sec-title">Plats</span><div class="sec-rule"></div><span class="sec-sub">À la carte · 8 propositions</span></div><div class="items-list" id="list-plats"></div></div>
+      <div class="panel" id="p-desserts"><div class="sec-hdr"><span class="sec-zh">甜點</span><span class="sec-title">Desserts</span><div class="sec-rule"></div><span class="sec-sub">À la carte · 6 propositions</span></div><div class="items-list" id="list-desserts"></div></div>
+      <div class="panel" id="p-boissons"><div class="sec-hdr"><span class="sec-zh">飲品</span><span class="sec-title">Boissons</span><div class="sec-rule"></div><span class="sec-sub">À la carte · 7 propositions</span></div><div class="items-list" id="list-boissons"></div></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="cart-bg" id="cartBg" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-hdr"><div class="cart-title">Votre commande</div><button class="cart-close" onclick="closeCart()">×</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty" id="cartEmpty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p>Votre panier est vide</p></div></div>
+  <div class="cart-footer"><div class="cart-tot-row"><span class="cart-tot-lbl">Total estimé</span><span class="cart-tot-val" id="cartTotal">0 €</span></div><button class="btn-order" onclick="confirmOrder()">Confirmer la commande</button></div>
+</div>
+
+
+<button class="cart-lantern-btn" onclick="openCart()" title="Voir le panier">
+  <svg viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="40" y1="0" x2="40" y2="10" stroke="#c8a44a" stroke-width="1.5"/>
+    <rect x="26" y="10" width="28" height="7" rx="2" fill="#c8a44a"/>
+    <ellipse cx="40" cy="65" rx="24" ry="40" fill="url(#lg2)"/>
+    <line x1="40" y1="17" x2="40" y2="105" stroke="rgba(200,164,74,.35)" stroke-width="1"/>
+    <line x1="29" y1="19" x2="25" y2="104" stroke="rgba(200,164,74,.25)" stroke-width=".8"/>
+    <line x1="51" y1="19" x2="55" y2="104" stroke="rgba(200,164,74,.25)" stroke-width=".8"/>
+    <text x="40" y="72" text-anchor="middle" font-family="Noto Serif SC" font-size="18" fill="rgba(200,164,74,.9)" id="lanternChar">好</text>
+    <rect x="26" y="100" width="28" height="7" rx="2" fill="#c8a44a"/>
+    <line x1="40" y1="107" x2="40" y2="118" stroke="#c8a44a" stroke-width="1.5"/>
+    <circle cx="40" cy="118" r="3.5" fill="#c8a44a"/>
+    <defs><radialGradient id="lg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(240,200,100,.9)"/><stop offset="55%" stop-color="rgba(200,120,30,.65)"/><stop offset="100%" stop-color="rgba(150,80,20,.35)"/></radialGradient></defs>
+  </svg>
+  <div class="lantern-badge" id="cartBadge">0</div>
+</button>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+
+</html>
